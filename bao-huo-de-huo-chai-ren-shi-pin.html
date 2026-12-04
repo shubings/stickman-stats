@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>爆火的火柴人视频</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, a.chip { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --paper: #fbf8f0;
+        --paper-2: #fffdf7;
+        --ink: #211d16;
+        --ink-soft: #57503f;
+        --line: #211d16;
+        --red: #d93a22;
+        --red-soft: #fbe3dc;
+        --hl: #ffd23f;
+        --blue: #1d5fb8;
+        --green: #1e7d46;
+        --card-shadow: 3px 3px 0 rgba(33,29,22,.9);
+        --radius-sketch: 255px 18px 225px 18px / 18px 225px 18px 255px;
+        --radius-sketch2: 18px 240px 20px 250px / 250px 20px 240px 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171410;
+          --paper-2: #201b15;
+          --ink: #f0e9da;
+          --ink-soft: #b8ae99;
+          --line: #f0e9da;
+          --red: #ff6a4d;
+          --red-soft: #3d211a;
+          --hl: #8a6d1c;
+          --blue: #7db1f5;
+          --green: #5cc98a;
+          --card-shadow: 3px 3px 0 rgba(240,233,218,.85);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        background-image: radial-gradient(rgba(128,118,96,.16) 1px, transparent 1.1px);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px 72px; }
+      h1, h2, .display { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; letter-spacing: .01em; }
+      a { color: var(--blue); }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 8px; position: relative; }
+      .hero-kicker { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; transform: rotate(-1.2deg); }
+      .hero h1 { font-size: clamp(40px, 8.5vw, 76px); line-height: 1.08; margin: 18px 0 6px; }
+      .hero h1 .hl { background: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 94%, transparent 94%); padding: 0 4px; }
+      .hero-sub { font-size: clamp(16px, 2.6vw, 20px); color: var(--ink-soft); max-width: 44em; margin: 10px 0 0; }
+      .hero-sub strong { color: var(--ink); }
+      .hero-fig { position: absolute; right: 0; top: 30px; width: clamp(110px, 22vw, 190px); pointer-events: none; }
+      @media (max-width: 640px) { .hero-fig { position: static; width: 120px; margin-top: 8px; } }
+      .wave-arm { transform-origin: 62px 46px; animation: wave 2.2s ease-in-out infinite; }
+      @keyframes wave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+
+      .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 6px; }
+      @media (max-width: 760px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+      .stat { background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 14px 16px 12px; }
+      .stat:nth-child(2) { border-radius: var(--radius-sketch2); transform: rotate(.4deg); }
+      .stat:nth-child(3) { transform: rotate(-.4deg); }
+      .stat .num { font-family: "ZCOOL KuaiLe", sans-serif; font-size: clamp(26px, 4.4vw, 38px); line-height: 1.1; }
+      .stat .num em { font-style: normal; color: var(--red); }
+      .stat .lbl { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 56px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head h2 { font-size: clamp(27px, 5vw, 38px); margin: 0; }
+      .sec-head .no { font-family: "ZCOOL KuaiLe", sans-serif; color: var(--red); font-size: clamp(20px, 3.6vw, 28px); }
+      .sec-lede { color: var(--ink-soft); max-width: 46em; margin: 4px 0 20px; }
+      .sec-lede strong { color: var(--ink); }
+
+      /* ---------- filter chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 16px; align-items: center; }
+      .chip { font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; background: var(--paper-2); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 6px 16px; display: inline-flex; align-items: center; }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      .chip.toggle { border-style: dashed; }
+      .chip.toggle[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+      .chips .hint { font-size: 13px; color: var(--ink-soft); }
+
+      /* ---------- top15 list ---------- */
+      .vlist { display: flex; flex-direction: column; gap: 12px; }
+      .vrow { display: grid; grid-template-columns: 52px 1fr auto; gap: 6px 16px; background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 14px 18px; align-items: start; }
+      .vrow:nth-child(even) { border-radius: var(--radius-sketch2); }
+      .vrow .rank { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 30px; line-height: 1; padding-top: 2px; }
+      .vrow .rank.star { color: var(--red); font-size: 26px; }
+      .vdiv { text-align: center; font-family: "ZCOOL KuaiLe", sans-serif; font-size: 17px; color: var(--ink-soft); padding: 10px 4px 2px; }
+      .vrow.top1 .rank { color: var(--red); font-size: 38px; }
+      .vrow .ttl { font-weight: 900; font-size: 17px; line-height: 1.4; }
+      .vrow .ttl a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+      .vrow .ttl a:hover { color: var(--red); }
+      .vrow .meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+      .vrow .about { grid-column: 2 / 4; font-size: 15px; margin: 2px 0 0; }
+      .vrow .views { text-align: right; }
+      .vrow .views .v { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 26px; line-height: 1.05; white-space: nowrap; }
+      .vrow .views .u { font-size: 12px; color: var(--ink-soft); }
+      .tag { display: inline-block; font-size: 12px; font-weight: 700; border: 1.5px solid var(--line); border-radius: 999px; padding: 0 8px; line-height: 1.7; vertical-align: 1px; }
+      .tag.short { background: var(--red-soft); }
+      .tag.verified { border-color: var(--green); color: var(--green); }
+      .tag.index { border-style: dashed; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .vrow { grid-template-columns: 40px 1fr; }
+        .vrow .views { grid-column: 2; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+        .vrow .about { grid-column: 2; }
+        .vrow .rank { font-size: 24px; }
+        .vrow.top1 .rank { font-size: 30px; }
+      }
+      .empty-note { display: none; border: 2px dashed var(--line); border-radius: var(--radius-sketch); padding: 18px; text-align: center; color: var(--ink-soft); }
+
+      /* ---------- chart cards ---------- */
+      .card { background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 20px 22px; }
+      .card + .card { margin-top: 18px; }
+      .card h3 { font-family: "ZCOOL KuaiLe", sans-serif; font-weight: 400; font-size: 23px; margin: 0 0 4px; }
+      .card .sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+      .chart-box { width: 100%; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .axis-note { font-size: 12.5px; color: var(--ink-soft); margin-top: 8px; }
+
+      /* ---------- channel cards ---------- */
+      .chan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+      @media (max-width: 900px) { .chan-grid { grid-template-columns: 1fr; } }
+      .chan { background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 18px 20px; }
+      .chan:nth-child(2) { border-radius: var(--radius-sketch2); transform: rotate(.3deg); }
+      .chan .cname { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 24px; line-height: 1.2; }
+      .chan .cmeta { font-size: 13px; color: var(--ink-soft); margin: 4px 0 12px; }
+      .chan ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+      .chan ol li { margin-bottom: 7px; }
+      .chan ol .vv { font-weight: 900; color: var(--red); white-space: nowrap; }
+      .chan .formula { margin-top: 12px; border-top: 2px dashed var(--line); padding-top: 10px; font-size: 14.5px; }
+      .chan .formula b { background: linear-gradient(transparent 60%, var(--hl) 60%, var(--hl) 95%, transparent 95%); }
+
+      /* ---------- pattern grid ---------- */
+      .pat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+      @media (max-width: 760px) { .pat-grid { grid-template-columns: 1fr; } }
+      .pat { background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 16px 20px; }
+      .pat:nth-child(2n) { border-radius: var(--radius-sketch2); }
+      .pat h3 { font-family: "ZCOOL KuaiLe", sans-serif; font-weight: 400; font-size: 21px; margin: 0 0 6px; }
+      .pat p { margin: 0; font-size: 15px; }
+      .pat.bad h3 { color: var(--red); }
+
+      /* ---------- ideas ---------- */
+      .idea-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+      @media (max-width: 760px) { .idea-grid { grid-template-columns: 1fr; } }
+      .idea { background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sketch); box-shadow: var(--card-shadow); padding: 16px 20px; position: relative; }
+      .idea:nth-child(2n) { border-radius: var(--radius-sketch2); }
+      .idea .inum { position: absolute; top: -14px; left: 14px; background: var(--red); color: #fff; font-family: "ZCOOL KuaiLe", sans-serif; font-size: 17px; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line); }
+      .idea h3 { font-size: 17.5px; font-weight: 900; margin: 6px 0 6px; }
+      .idea p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .idea p strong { color: var(--ink); }
+      .idea .ex { margin-top: 9px; font-size: 14px; border-left: 3px solid var(--hl); padding-left: 10px; color: var(--ink); }
+
+      /* ---------- caveats & sources ---------- */
+      .caveat { border: 2px dashed var(--line); border-radius: var(--radius-sketch); padding: 16px 20px; background: var(--paper-2); }
+      .caveat ul, .src-list { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; }
+      .caveat li, .src-list li { margin-bottom: 6px; }
+      .src-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+      @media (max-width: 760px) { .src-cols { grid-template-columns: 1fr; } }
+
+      /* ---------- why-table: stacks on phones ---------- */
+      .why-wrap { overflow-x: auto; }
+      .why-table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+      .why-table th, .why-table td { padding: 8px 10px; }
+      .why-table thead tr { text-align: left; border-bottom: 2px solid var(--line); }
+      .why-table tbody tr { border-bottom: 1px dashed var(--line); }
+      .why-table tbody tr:last-child { border-bottom: none; }
+      @media (max-width: 640px) {
+        .why-wrap { overflow-x: visible; }
+        .why-table { min-width: 0; }
+        .why-table thead { display: none; }
+        .why-table, .why-table tbody, .why-table tr, .why-table td { display: block; width: 100%; }
+        .why-table tbody tr { padding: 8px 0 4px; }
+        .why-table td { padding: 2px 0; border: none; }
+        .why-table td.fmt { color: var(--ink-soft); font-size: 13px; }
+      }
+      footer { margin-top: 56px; border-top: 2px dashed var(--line); padding-top: 16px; font-size: 13px; color: var(--ink-soft); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="hero-kicker">YouTube 实测调研 · 2026 年 12 月 4 日</span>
+        <h1>爆火的火柴人视频，<br />到底都在<span class="hl">讲什么</span>？</h1>
+        <svg class="hero-fig" viewBox="0 0 160 150" aria-hidden="true">
+          <g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round">
+            <circle cx="62" cy="26" r="17" fill="var(--paper-2)" />
+            <line x1="62" y1="43" x2="62" y2="88" />
+            <line x1="62" y1="58" x2="34" y2="76" />
+            <g class="wave-arm"><line x1="62" y1="58" x2="94" y2="40" /></g>
+            <line x1="62" y1="88" x2="44" y2="122" />
+            <line x1="62" y1="88" x2="84" y2="120" />
+          </g>
+          <circle cx="56" cy="24" r="2.6" fill="var(--red)" />
+          <circle cx="69" cy="24" r="2.6" fill="var(--red)" />
+          <path d="M55 33 Q62 38 70 33" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+          <g stroke="var(--red)" stroke-width="4" stroke-linecap="round">
+            <line x1="112" y1="18" x2="124" y2="6" />
+            <line x1="126" y1="34" x2="142" y2="30" />
+            <line x1="104" y1="42" x2="112" y2="54" />
+          </g>
+        </svg>
+        <p class="hero-sub">一句话结论：<strong>播放量最高的火柴人视频，讲的不是“火柴人打架”，而是火柴人钻进一个大家都熟的世界（Minecraft、远古时代、末日公寓、你自己的坏习惯），然后把一件事玩到底。</strong>而且几乎全是系列，不是单条。</p>
+        <div class="stat-row">
+          <div class="stat"><div class="num"><em>5.46 亿</em></div><div class="lbl">历史第一：Alan Becker《Cave Spider Roller Coaster》，7 分 35 秒，全程无台词</div></div>
+          <div class="stat"><div class="num">前 15 名<em>全包</em></div><div class="lbl">严格按播放量排，全球前 15 名全部是 Alan Becker 一个人的视频，第 15 名也有 1.34 亿</div></div>
+          <div class="stat"><div class="num"><em>1900 万</em></div><div class="lbl">2026 年新频道的长视频天花板：Ink Explainer《远古人类一天都在干嘛》，频道 2026 年 4 月才开</div></div>
+          <div class="stat"><div class="num"><em>3 个</em></div><div class="lbl">2026 年新频道几个月内冲到百万级播放——旁白 + 第二人称 + 系列，是新人最能复制的路</div></div>
+        </div>
+      </header>
+
+      <!-- ================= TOP 15 ================= -->
+      <section id="top15">
+        <div class="sec-head"><span class="no">01</span><h2>播放量榜单：前 15 名被一个人包了</h2></div>
+        <p class="sec-lede">先说一个残酷的事实：<strong>严格按播放量排，全球前 15 名全部是 Alan Becker 的视频</strong>（频道 3450 万订阅、总播放约 102 亿），第 15 名都有 1.34 亿。所以榜单分两段：先看他的前 15 名具体讲什么，再看<strong>其他人能摸到的最高纪录</strong>——那才是普通创作者的天花板参照。Alan 部分为 2026 年 12 月 4 日在频道页按“最热门”排序<strong>实测核对</strong>；非 Alan 部分中，Ink Explainer 为同日实测，Shorts 三条来自 ShortsCrafter 2026 年 11 月 23 日统计（有其他来源旁证，未逐条打开页面，故不附直达链接），其余为索引数据并已标注。播放量均为当日快照，每天都在变。</p>
+        <div class="chips" role="group" aria-label="按格式筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="long" aria-pressed="false">长视频</button>
+          <button class="chip" data-filter="short" aria-pressed="false">Shorts</button>
+          <button class="chip" data-filter="comp" aria-pressed="false">合集</button>
+          <button class="chip toggle" id="hideAlan" aria-pressed="false">隐藏 Alan Becker，看其他人</button>
+          <span class="hint" id="filterHint"></span>
+        </div>
+        <div class="vlist" id="vlist">
+          <article class="vrow top1" data-format="long" data-alan="1">
+            <div class="rank">1</div>
+            <div><div class="ttl"><a href="https://www.youtube.com/watch?v=pCBP4M08ndE" target="_blank" rel="noopener">Cave Spider Roller Coaster — Animation vs. Minecraft Shorts Ep. 14</a></div>
+            <div class="meta">Alan Becker · 7:35 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">5.46 亿</div><div class="u">约 546M</div></div>
+            <p class="about">火柴人坐过山车，穿过一座爬满洞穴蜘蛛的废弃矿洞。全程无台词，靠动作和音效讲故事。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">2</div>
+            <div><div class="ttl"><a href="https://www.youtube.com/watch?v=GW_fdXHOWp4" target="_blank" rel="noopener">Animation vs. Minecraft（原版）</a></div>
+            <div class="meta">Alan Becker · 16:00 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">3.54 亿</div><div class="u">约 354M</div></div>
+            <p class="about">火柴人们在动画师的电脑桌面上发现了 Minecraft，钻进游戏世界里建造、探险、打怪——整个系列的起点。</p>
+          </article>
+          <article class="vrow" data-format="comp" data-alan="1">
+            <div class="rank">3</div>
+            <div><div class="ttl">Animation vs. Minecraft Shorts Season 1 — All Episodes (1–14)</div>
+            <div class="meta">Alan Becker · 1:20:12 · <span class="tag">合集</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">2.85 亿</div><div class="u">约 285M</div></div>
+            <p class="about">第一季 14 集一口气连播。合集本身就是一个流量产品：把老系列重新打包，白捡一遍播放。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">4</div>
+            <div><div class="ttl">Note Blocks — AVM Shorts Ep. 5</div>
+            <div class="meta">Alan Becker · 5:55 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">2.36 亿</div><div class="u">约 236M</div></div>
+            <p class="about">火柴人用 Minecraft 的音符盒演奏音乐（配乐 AaronGrooves）。一集只玩透一个游戏机制：音符盒。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">5</div>
+            <div><div class="ttl">Parkour — AVM Shorts Ep. 22</div>
+            <div class="meta">Alan Becker · 17:00 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">2.12 亿</div><div class="u">约 212M</div></div>
+            <p class="about">火柴人挑战 Minecraft 跑酷赛道。同样是“一集一个机制”：这次是跑酷。</p>
+          </article>
+          <article class="vrow" data-format="comp" data-alan="1">
+            <div class="rank">6</div>
+            <div><div class="ttl">AVM Shorts Season 3 — All Episodes (20–30)</div>
+            <div class="meta">Alan Becker · 2:27:00 · <span class="tag">合集</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">2.10 亿</div><div class="u">约 210M</div></div>
+            <p class="about">第三季全集合集，时长 2 小时 27 分——当背景视频、睡觉视频反复播。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">7</div>
+            <div><div class="ttl"><a href="https://www.youtube.com/watch?v=VufDd-QL1c0" target="_blank" rel="noopener">Animator vs. Animation 4（原版）</a></div>
+            <div class="meta">Alan Becker · 13:37 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">2.04 亿</div><div class="u">约 204M</div></div>
+            <p class="about">火柴人反抗画它的人：被画出来的角色和动画师在桌面上开战，最后打进真人实拍画面。火柴人题材的“祖师爷”设定。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">8</div>
+            <div><div class="ttl">Note Block Battle — AVM Shorts Ep. 16</div>
+            <div class="meta">Alan Becker · 6:32 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.87 亿</div><div class="u">约 187M</div></div>
+            <p class="about">用音符盒打一场音乐对决——把“演奏”升级成“斗琴”，冲突感拉满。</p>
+          </article>
+          <article class="vrow" data-format="comp" data-alan="1">
+            <div class="rank">9</div>
+            <div><div class="ttl">Animator vs. Animation Season 2 (Ep 5–8)</div>
+            <div class="meta">Alan Becker · 30:00 · <span class="tag">合集</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.85 亿</div><div class="u">约 185M</div></div>
+            <p class="about">AvA 第 5–8 集合集。又一条合集进前十。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">10</div>
+            <div><div class="ttl">The Roller Coaster — AVM Shorts Ep. 3</div>
+            <div class="meta">Alan Becker · 5:19 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.79 亿</div><div class="u">约 179M</div></div>
+            <p class="about">火柴人在 Minecraft 里自己造过山车再坐上去——第 14 集的蜘蛛矿洞过山车能冲到 5.46 亿，这个题材本身就是他的王牌。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">11</div>
+            <div><div class="ttl">Animation vs. Math</div>
+            <div class="meta">Alan Becker · 14:03 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.75 亿</div><div class="u">约 175M</div></div>
+            <p class="about">火柴人和活过来的数学符号、公式大战。证明他的公式不止 Minecraft：任何“人人都学过/玩过”的世界都能钻进去。</p>
+          </article>
+          <article class="vrow" data-format="comp" data-alan="1">
+            <div class="rank">12</div>
+            <div><div class="ttl">AVM Shorts Season 2 — All Episodes (15–19)</div>
+            <div class="meta">Alan Becker · 38:00 · <span class="tag">合集</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.61 亿</div><div class="u">约 161M</div></div>
+            <p class="about">第二季（第 15–19 集）合集。他的前 15 名里有 4 条是合集——系列做够量，重打包就是新爆款。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">13</div>
+            <div><div class="ttl">The Building Contest — AVM Shorts Ep. 2</div>
+            <div class="meta">Alan Becker · 4:13 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.48 亿</div><div class="u">约 148M</div></div>
+            <p class="about">火柴人们在 Minecraft 里比赛盖房子。还是“一集一个机制”：这次是建造比赛。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">14</div>
+            <div><div class="ttl">Animation vs. Arcade Games</div>
+            <div class="meta">Alan Becker · 12:01 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.40 亿</div><div class="u">约 140M</div></div>
+            <p class="about">火柴人钻进街机游戏的世界里冒险——“Animation vs.”系列换一个世界就能再爆一次。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="1">
+            <div class="rank">15</div>
+            <div><div class="ttl">SkyBlock — AVM Shorts Ep. 11</div>
+            <div class="meta">Alan Becker · 5:13 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1.34 亿</div><div class="u">约 134M</div></div>
+            <p class="about">火柴人在 Minecraft 的“空岛”（SkyBlock）模式里开局求生。这就是全球第 15 名——其他所有火柴人创作者，都排在这条之后。</p>
+          </article>
+          <div class="vdiv" aria-hidden="true">—— 以下不是全球名次，是「其他人」的最高纪录 ——</div>
+          <article class="vrow" data-format="long" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">WW2 Part 1（火柴人讲二战）</div>
+            <div class="meta">Oversimplified · 长视频 · <span class="tag">长视频</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">1.05 亿</div><div class="u">约 105M</div></div>
+            <p class="about">非 Alan 的最高纪录：用火柴人搞笑讲历史。频道 970 万订阅，但总共只有 33 条视频——慢工高投入的极端，不适合新人模仿节奏。</p>
+          </article>
+          <article class="vrow" data-format="short" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">Manicure Professional</div>
+            <div class="meta">micoanimation · 0:09 · <span class="tag short">Short</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">4950 万</div><div class="u">约 49.5M</div></div>
+            <p class="about">Shorts 里的最高纪录：9 秒、无台词的视觉笑话，围绕火柴人做美甲展开。一个梗、一个包袱，能循环看三遍。</p>
+          </article>
+          <article class="vrow" data-format="short" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">Roblox（标题就叫这个）</div>
+            <div class="meta">Ninye · Short · <span class="tag short">Short</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">4426 万</div><div class="u">约 44.26M</div></div>
+            <p class="about">来自 youtuber.wiki 索引（2025 年 11 月数据）。只确认了标题和播放量，具体内容本次没有核实。</p>
+          </article>
+          <article class="vrow" data-format="short" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">Stickman Lore</div>
+            <div class="meta">Ninye · 0:49 · <span class="tag short">Short</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">4410 万</div><div class="u">约 44.1M</div></div>
+            <p class="about">49 秒第一人称快节奏讲述：解释“我的火柴人为什么长着一双红色大眼睛”，最后落在包袱上。人设 + 故事，是 Shorts 里的另一条路。</p>
+          </article>
+          <article class="vrow" data-format="short" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">Not a monster 2</div>
+            <div class="meta">Aniblague · 0:14 · <span class="tag short">Short</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">2050 万</div><div class="u">约 20.5M</div></div>
+            <p class="about">14 秒无台词恐怖短片，“Not a monster”系列第 2 集。打斗不好使，但“恐怖反转”好使。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">What Did Ancient Humans Actually Do All Day?</div>
+            <div class="meta">Ink Explainer · 11:13 · <span class="tag">长视频</span> <span class="tag verified">实测核对</span></div></div>
+            <div class="views"><div class="v">1900 万</div><div class="u">约 19M</div></div>
+            <p class="about">旁白长视频里最值得新人看的一条：远古人类平凡的一天到底在干嘛——吃什么、干什么活、怎么社交。把现代人的日常问题，扔回五万年前问一遍。</p>
+          </article>
+          <article class="vrow" data-format="long" data-alan="0">
+            <div class="rank star">★</div>
+            <div><div class="ttl">Stickman Animation Vs Minecraft ~ DIAMOND STICKMAN INVENTORY</div>
+            <div class="meta">Stickman VS Minecraft Animation · 长视频 · <span class="tag">长视频</span> <span class="tag index">索引数据</span></div></div>
+            <div class="views"><div class="v">1247 万</div><div class="u">约 12.47M</div></div>
+            <p class="about">低配版“火柴人进 Minecraft”能摸到的高度（vidIQ 索引，2026-11-18）。频道 48.7 万订阅、总播放 8900 万——题材红利大于制作精度。</p>
+          </article>
+        </div>
+        <div class="empty-note" id="emptyNote">这个筛选下没有视频了，换个组合试试。</div>
+        <p class="axis-note">补充：Alan Becker 一个人就有 18 条视频播放量不低于 9000 万——前 15 名之外还有 Animation vs. YouTube（1.32 亿）、The Virus — AvA 5（1.07 亿）、初代 Animator vs. Animation（9000 万，2 分 02 秒）。也就是说，<strong>只看播放量，这个品类约等于他一个人</strong>；下面所有分析和选题，都是在“除他之外”的世界里找机会。</p>
+      </section>
+
+      <!-- ================= TOPIC CEILINGS ================= -->
+      <section id="topics">
+        <div class="sec-head"><span class="no">02</span><h2>按选题类型看：哪种题材的天花板最高</h2></div>
+        <p class="sec-lede">把爆款按题材归类后，差距非常悬殊。<strong>“火柴人钻进游戏世界”是断层第一</strong>；纯打斗、纯爱情则根本没进过榜——下面“规律”一节细说。</p>
+        <div class="card">
+          <h3>各题材的历史最高播放（对数刻度）</h3>
+          <p class="sub">差距太大，用普通刻度画不出：第一名是最后一名的约 188 倍，所以横轴用对数刻度，每一格 ×10。</p>
+          <div class="chart-box" id="ceilingChart" role="img" aria-label="题材天花板图：火柴人进游戏世界 5.46 亿最高，其次火柴人对动画师 2.04 亿，无台词笑话 Shorts 4950 万，旁白故事 Shorts 4410 万，远古人类解说 1900 万，自我提升短片 680 万，第二人称生存连载 300 万，What if 假设故事 290 万以上。"></div>
+          <p class="axis-note">数据来源：调研榜单与题材归类表（2026-12-04）。“What if”一类以 Ninye《How I'd Outsmart a Genie》约 290 万为已核实的代表值，报告原文标注为“约 290 万+”，实际天花板可能更高。</p>
+        </div>
+        <div class="card">
+          <h3>每种题材为什么能火</h3>
+          <p class="sub">来自报告的归类分析，不是播放量本身。</p>
+          <div class="why-wrap">
+          <table class="why-table">
+            <thead><tr>
+              <th>题材</th><th>典型形态</th><th>为什么有效</th>
+            </tr></thead>
+            <tbody>
+              <tr><td><strong>火柴人进游戏世界</strong></td><td class="fmt">长视频 5–17 分钟，系列，无台词</td><td>人人熟的游戏 + 无语言肢体笑料 = 无语言门槛、老少通吃、可反复看；一集换一个游戏机制，永远有新集</td></tr>
+              <tr><td><strong>火柴人 vs 动画师</strong></td><td class="fmt">长视频 2–20 分钟，系列</td><td>元设定：画里的人反抗画他的人，冲突一句话就能讲清</td></tr>
+              <tr><td><strong>无台词视觉笑话</strong></td><td class="fmt">Short，9–14 秒</td><td>一个梗、无语言门槛、能循环；观众常看 3 遍，Shorts 每次播放/重播都计数</td></tr>
+              <tr><td><strong>旁白故事 / 人设 lore</strong></td><td class="fmt">Short，约 49 秒</td><td>一个第一人称故事 + 结尾包袱；靠人设和标志性角色设计被记住</td></tr>
+              <tr><td><strong>远古人类 / 历史解说</strong></td><td class="fmt">长视频 8–12 分钟，旁白</td><td>把无聊的日常问题扔进史前时代：好奇心 + 代入感</td></tr>
+              <tr><td><strong>自我提升短片</strong></td><td class="fmt">长视频 2:30–4:30，旁白</td><td>标题是直白的第二人称“指控”；观众就是主角，身上有个毛病要改</td></tr>
+              <tr><td><strong>第二人称生存连载</strong></td><td class="fmt">长视频 8–12 分钟，按天数连载</td><td>“你” + 一个具体封闭地点 + 天数 + 每件事都有数字 = 立刻有 stakes，天然 cliffhanger</td></tr>
+              <tr><td><strong>日常共鸣小品</strong></td><td class="fmt">Shorts + 短长视频</td><td>认同感幽默：手机砸脸、换灯泡、跑酷失败。LoneE 靠这类内容频道总播放约 4 亿；StickMations 的单条有 460–480 万</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2026 WAVE ================= -->
+      <section id="wave">
+        <div class="sec-head"><span class="no">03</span><h2>2026 年的新爆款：三个频道，三个月量级</h2></div>
+        <p class="sec-lede">Alan Becker 的王座靠的是十年动画功力，新人抄不了。但下面三个频道都是 <strong>2026 年才开播</strong>、几个月冲到百万级播放，模式是<strong>旁白 + 火柴人 + 第二人称 + 系列</strong>——这才是现在能复制的那条路。三个频道的数据均为 2026 年 12 月 4 日在频道页实测。</p>
+        <div class="chan-grid">
+          <div class="chan">
+            <div class="cname">Ink Explainer</div>
+            <div class="cmeta">@inkexplainer96 · 18.6 万订阅 · 22 条视频 · 2026 年 4 月开播 · 全部长视频，不做 Shorts</div>
+            <ol>
+              <li>What Did Ancient Humans Actually Do All Day? <span class="vv">1900 万</span>（11:13，2026 年 8 月爆）</li>
+              <li>…When It Rained All Week? <span class="vv">200 万</span>（11:37）</li>
+              <li>Why Are We the Only Human Species Left? <span class="vv">190 万</span>（8:06）</li>
+              <li>The Disturbing Ways Ancient Humans Survived Winter <span class="vv">180 万</span>（11:31）</li>
+              <li>How Long Would You Survive in Every Era of Earth? <span class="vv">180 万</span>（21:20）</li>
+            </ol>
+            <div class="formula">公式：<b>把一个现代日常场景，扔回五万年前</b>——远古人一整天干嘛、下了一周雨怎么办、冬天怎么熬；或者“远古人从什么时候开始[现代习惯]”（喝酒 97 万、抽大麻 80.5 万）。注意断层：第一名 1900 万，第二名只剩 200 万。</div>
+          </div>
+          <div class="chan">
+            <div class="cname">Day One Films</div>
+            <div class="cmeta">@dayonefilmsofficial · 11.7 万订阅 · 30 条视频 · 2026 年 9 月 28 日开播 · 自我定位“关于自律、挣扎、野心的动画短片”</div>
+            <ol>
+              <li>DISCIPLINE | An Animated Short Film <span class="vv">680 万</span>（2:39，火柴人“第 1 天”早上 5 点把自己拖下床）</li>
+              <li>Lust Is Killing You. <span class="vv">310 万</span>（3:21）</li>
+              <li>DOPAMINE | An Animated Short Film <span class="vv">65.8 万</span>（2:41）</li>
+              <li>YOUR BRAIN IS FRIED <span class="vv">34.8 万</span>（2:39）</li>
+              <li>Motivation Will Fail You. <span class="vv">33.5 万</span>（3:29）</li>
+              <li>What Happens When You Quit Lust For 30 Days <span class="vv">33.3 万</span>（4:22）</li>
+            </ol>
+            <div class="formula">公式：<b>2 分半到 4 分半的“短片”</b>（不是 Short），同一个主角、同一个主题，<b>每集换一个“恶习”</b>。标题是直白的第二人称指控：“Your phone is killing you”“You're not lazy. You're too comfortable.”</div>
+          </div>
+          <div class="chan">
+            <div class="cname">Beanie Survives</div>
+            <div class="cmeta">@BeanieSurvives · 11.5 万订阅 · 33 条视频 · 首条视频 2026 年 10 月 11 日 · “世界末日了，Beanie 没有。每天一个新生存故事”</div>
+            <ol>
+              <li>Zombie Outbreak: 30 Days Trapped On The 30th Floor | S1E1 <span class="vv">300 万</span>（8:12）</li>
+              <li>S1E2 Eating Birds On A Rooftop <span class="vv">110 万</span>（7:41）</li>
+              <li>S1E3 Leaving The Tower On Day 90 <span class="vv">91.8 万</span>（10:03）</li>
+              <li>S1E4 <span class="vv">66.6 万</span> · S1E5 <span class="vv">55.3 万</span></li>
+              <li>独立篇 Nuclear Bomb: You're Stuck In Traffic When It Hits <span class="vv">22.5 万</span>（10:00）</li>
+            </ol>
+            <div class="formula">公式：<b>开场第一句就把你扔进具体绝境</b>——“你住在 30 楼……9 点 40 分，全楼的手机同时尖叫。”生存变成算术题：浴缸 40 加仑水 = 6 周，食物撑 11 天、省着吃 25 天。<b>每个问题都有一个数字。</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>但连载会衰减：Beanie 第一季的逐集播放</h3>
+          <p class="sub">首集的“设定”扛起了绝大部分流量，越往后掉得越狠；第二季各集已经掉到 1.4 万–4.9 万。做系列没问题，但要知道：真正爆的是每一季的“第 0 天”设定集。</p>
+          <div class="chart-box" id="decayChart" role="img" aria-label="Beanie Survives 第一季逐集播放量柱状图：第一集 300 万，第二集 110 万，第三集 91.8 万，第四集 66.6 万，第五集 55.3 万，持续下滑。"></div>
+          <p class="axis-note">数据：Beanie Survives 频道页实测，2026-12-04。单位：万次播放，纵轴从 0 起。同类小频道也能跑出来：Nobody Gets In《Zombie Outbreak: 30 Days Locked Inside a Supermarket》约 94.2 万（频道仅 1.55 万订阅），Mr. Doomsday《Zombie Bunker Survival 1 Year》约 50.3 万（频道仅 798 订阅）——同样是只有“设定集”爆。</p>
+        </div>
+        <div class="card">
+          <h3>低配版“火柴人进 Minecraft”，也能吃到千万级</h3>
+          <p class="sub" style="margin-bottom:0"><strong>Stickman VS Minecraft Animation</strong>（榜单最后一条就是它）证明了题材红利大于制作精度：画功明显低配，照样 48.7 万订阅、单条 1247 万。另外 Ninye 那条只叫《Roblox》的 Short 有 4426 万（youtuber.wiki 索引），仅次于它自己的《Stickman Lore》——但那条的具体内容本次没有核实，只确认了标题与播放量。</p>
+        </div>
+      </section>
+
+      <!-- ================= PATTERNS ================= -->
+      <section id="patterns">
+        <div class="sec-head"><span class="no">04</span><h2>反复出现的规律</h2></div>
+        <p class="sec-lede">把榜单和三个新频道放在一起看，能提炼出六条稳定规律——和两条“看着像机会、其实是坑”的反规律。</p>
+        <div class="pat-grid">
+          <div class="pat"><h3>时长只有两个极端</h3><p>要么 5–17 分钟的长视频，要么 60 秒以内的 Short（爆款笑话 Short 只有 9–49 秒）。中间地带几乎没有爆款，唯一的例外是 Day One Films 的 2:30–4:30“短片”和 Alan Becker 2 分钟的初代 AvA。</p></div>
+          <div class="pat"><h3>系列赢，单条输</h3><p>每个爆款频道都在做系列：AvA 14 集 + AVM Shorts 40 集、Ink Explainer 把“远古人”一个问题变着问、Beanie 编号 S1E1–S1E14、Day One 同主角换恶习。而且合集本身能进 Top 10——把系列重打包是白捡的播放。</p></div>
+          <div class="pat"><h3>钩子 = 第一句就具体</h3><p>“你住在 30 楼”“远古人一整天到底干嘛”“DAY 1，早上 5:00”、蜘蛛矿洞里的过山车。爆款开头从不写“你有没有想过……”这种虚的开场。</p></div>
+          <div class="pat"><h3>数字是悬念装置</h3><p>天数（30 天、第 90 天、第 121 天）、数量（40 加仑 = 6 周、食物 11 天 vs 25 天）、集数、“30 天”写进标题。观众会不自觉地跟着数。</p></div>
+          <div class="pat"><h3>2026 的旁白公式是第二人称</h3><p>Beanie、Day One 的指控式标题、Ninye 的“What if”故事，都在对“你”说话。Alan Becker 是唯一的例外：完全不说话，靠动画功力赢了十倍——那是手艺本身成了产品，另一条赛道。</p></div>
+          <div class="pat"><h3>照抄标题没用，方法有用</h3><p>Ink Explainer 的《远古人一天干嘛》1900 万；同名照抄的 Axen 约 340 万、Mack 约 42.9 万。第二人称、每件事配数字、做成系列——方法可以迁移，标题不行。</p></div>
+          <div class="pat bad"><h3>✕ 纯打斗不火</h3><p>脱离故事和游戏世界的“火柴人打架”Shorts，普遍只有几十到几百播放。打斗只有嵌进游戏世界（Alan Becker）或恐怖反转（Aniblague）里才成立。</p></div>
+          <div class="pat bad"><h3>✕ 爱情题材查无此人</h3><p>所有榜单里没有找到一条爆款火柴人爱情视频。浪漫向在这个品类里没有被验证过。</p></div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>一个口径提醒：Shorts 的“播放”比长视频的水</h3>
+          <p class="sub" style="margin-bottom:0">2025 年 3 月起，YouTube 对 Shorts 的计数是“开始播放或重播一次就算一次”，没有最低观看时长；长视频的播放仍意味着有人点进来。所以 4950 万的 Short 和 1900 万的长视频不是同一种成就——按每个观众的含金量算，长视频那条其实更强。比较两个品类时别被数字骗了。</p>
+        </div>
+      </section>
+
+      <!-- ================= IDEAS ================= -->
+      <section id="ideas">
+        <div class="sec-head"><span class="no">05</span><h2>能直接拿去用的 8 个选题方向</h2></div>
+        <p class="sec-lede">全部从上面验证过的爆款公式里长出来，按“新人可复制程度”排的序。每个方向都给了对标和一句可套用的标题骨架。</p>
+        <div class="idea-grid">
+          <div class="idea"><span class="inum">1</span><h3>第二人称生存连载</h3><p>“你能在一个具体地点活过 30 天吗？”每换一个新地点就是新一季的“第 0 天”。每个资源都标数字。</p><p class="ex">标题骨架：《丧尸爆发：你被困在[超市/医院楼梯间/游轮/学校]的第 1 天》· 对标 Beanie Survives（300 万）</p></div>
+          <div class="idea"><span class="inum">2</span><h3>远古人日常问题</h3><p>把一个现代小麻烦扔回五万年前：牙疼、失眠、生病、连下了一周雨、食物吃光了。一集一个麻烦。</p><p class="ex">标题骨架：《远古人牙疼了怎么办？》· 对标 Ink Explainer（1900 万）</p></div>
+          <div class="idea"><span class="inum">3</span><h3>“What if 你……”假设故事</h3><p>一个超能力或诅咒，按天数认真推演后果。Ninye 量级，可复制性最强。</p><p class="ex">标题骨架：《如果你能看见所有人的死亡倒计时》· 对标 Ninye（单条约 290 万+）</p></div>
+          <div class="idea"><span class="inum">4</span><h3>自律 / 戒瘾短片</h3><p>2 分半到 4 分半，一个主角、一个早晨、一个选择。标题直接“指控”一个恶习：多巴胺、手机、游戏、拖延、太舒服。</p><p class="ex">标题骨架：《你的手机正在杀死你》· 对标 Day One Films（680 万）</p></div>
+          <div class="idea"><span class="inum">5</span><h3>火柴人钻进一个游戏</h3><p>一集只玩透一个机制：跑酷、音符盒、过山车、建造比赛。Alan Becker 的引擎，换一个你熟悉的游戏或加个新 twist。</p><p class="ex">对标 Alan Becker《Parkour》（2.12 亿）/ 低配版 Stickman VS Minecraft（1247 万）</p></div>
+          <div class="idea"><span class="inum">6</span><h3>无台词笑话 Shorts</h3><p>一个视觉笑话，9–15 秒，能无缝循环，一个字都不用说。天花板最高（4950 万），但对手绘动画要求也最高。</p><p class="ex">题材：美甲、自动售货机、怪物反转 · 对标 micoanimation / Aniblague</p></div>
+          <div class="idea"><span class="inum">7</span><h3>火柴人讲一段历史</h3><p>一场战争、一个发明、一场灾难，当成搞笑故事讲，配固定角色。Oversimplified 和 Ink Explainer 之间的地带。</p><p class="ex">对标 Oversimplified《WW2 Part 1》（约 1.05 亿，但只有 33 条视频——慢工警告）</p></div>
+          <div class="idea"><span class="inum">8</span><h3>日常翻车小品</h3><p>小而真、人人经历过的瞬间：手机砸脸、灯泡坏了、跑酷摔了。StickMations 靠这类单条做到 460–480 万。</p><p class="ex">你现在在做的《闹钟响了，起还是不起》就是这一类——可以扩成“打工人早晨”系列</p></div>
+        </div>
+      </section>
+
+      <!-- ================= CAVEATS ================= -->
+      <section id="caveats">
+        <div class="sec-head"><span class="no">06</span><h2>没核实到的，先说清楚</h2></div>
+        <div class="caveat">
+          <ul>
+            <li><strong>三条 Shorts 爆款没有逐条打开核实</strong>：micoanimation《Manicure Professional》、Ninye《Stickman Lore》、Aniblague《Not a monster 2》的播放量和时长来自 ShortsCrafter（2026-11-23）并有镜像站、youtuber.wiki 旁证，但本次没有打开这三条 Shorts 的页面，所以榜单里不给直达链接——想看请在 YouTube 搜标题。</li>
+            <li><strong>一条“1.8 亿”的说法被排除了</strong>：某 Autoclips 教程称有“Stickman True Story”视频拿到 1.8 亿和 1.1 亿播放，但找不到对应的视频和频道，判断为未经证实的营销话术，没有进榜。</li>
+            <li><strong>Ninye 的《Roblox》（4426 万）只有标题</strong>：来自 youtuber.wiki 索引，它的内容和形式没有确认，只知道是 Ninye 的视频。</li>
+            <li><strong>所有数字都是快照</strong>：标注“实测核对”的为 2026 年 12 月 4 日 YouTube 频道页所见；标注“索引数据”的为 2026 年 11 月 23 日（ShortsCrafter）或各索引站当日数据。播放量每天都在涨，引用时请带上日期。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= SOURCES ================= -->
+      <section id="sources">
+        <div class="sec-head"><span class="no">07</span><h2>来源</h2></div>
+        <div class="src-cols">
+          <div>
+            <p style="margin:0 0 6px"><strong>2026-12-04 在 YouTube 实测（未登录状态）</strong></p>
+            <ul class="src-list">
+              <li><a href="https://www.youtube.com/@alanbecker/videos" target="_blank" rel="noopener">Alan Becker 频道（按热门排序）</a>——3450 万订阅、272 条视频</li>
+              <li><a href="https://www.youtube.com/watch?v=pCBP4M08ndE" target="_blank" rel="noopener">Cave Spider Roller Coaster</a>（5.46 亿）</li>
+              <li><a href="https://www.youtube.com/watch?v=GW_fdXHOWp4" target="_blank" rel="noopener">Animation vs. Minecraft 原版</a>（3.54 亿）</li>
+              <li><a href="https://www.youtube.com/watch?v=VufDd-QL1c0" target="_blank" rel="noopener">Animator vs. Animation 4</a>（2.04 亿）</li>
+              <li><a href="https://www.youtube.com/@inkexplainer96/videos" target="_blank" rel="noopener">Ink Explainer 频道（按热门排序）</a>——最高 1900 万</li>
+              <li><a href="https://www.youtube.com/@dayonefilmsofficial/videos" target="_blank" rel="noopener">Day One Films 频道（按热门排序）</a>——最高 680 万</li>
+              <li><a href="https://www.youtube.com/@beaniesurvives/videos" target="_blank" rel="noopener">Beanie Survives 频道（按热门排序）</a>——最高 300 万</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin:0 0 6px"><strong>索引与二手来源（2026-12-04 查阅）</strong></p>
+            <ul class="src-list">
+              <li><a href="https://shortscrafter.com/blog/how-to-make-viral-stickman-videos" target="_blank" rel="noopener">ShortsCrafter《How to Make Viral Stickman Videos》</a>（2026-11-23）——Shorts 榜单与 Shorts 计数口径</li>
+              <li><a href="https://youtuber.wiki/wiki/ninye" target="_blank" rel="noopener">youtuber.wiki — Ninye</a>——Stickman Lore 44,161,783；《Roblox》44,256,460</li>
+              <li><a href="https://youtuber.wiki/wiki/alanbecker" target="_blank" rel="noopener">youtuber.wiki — Alan Becker</a>——与实测一致</li>
+              <li><a href="https://vidiq.com/youtube-stats/channel/@inkexplainer96/" target="_blank" rel="noopener">vidIQ — Ink Explainer</a>；<a href="https://vidiq.com/youtube-stats/channel/@dayonefilmsofficial/" target="_blank" rel="noopener">vidIQ — Day One Films</a></li>
+              <li><a href="https://www.creatorrecon.com/channel/beaniesurvives" target="_blank" rel="noopener">CreatorRecon — Beanie Survives</a>；<a href="https://outlierkit.com/channel/beaniesurvives" target="_blank" rel="noopener">OutlierKit — 连载衰减分析</a></li>
+              <li><a href="https://vidiq.com/youtube-stats/channel/@stickmanvsminecraftanimati3442/" target="_blank" rel="noopener">vidIQ — Stickman VS Minecraft Animation</a>（最高 1247 万）</li>
+              <li><a href="https://animationfactory.app/blog/stick-figure-history-videos" target="_blank" rel="noopener">Animation Factory — 火柴人历史视频</a>——Oversimplified《WW2 Part 1》约 1.05 亿</li>
+              <li><a href="https://www.cutlinehq.com/daily?tag=survival" target="_blank" rel="noopener">Cutline Daily（survival 标签）</a>——Nobody Gets In、Mr. Doomsday</li>
+              <li><a href="https://en.wikipedia.org/wiki/Animator_vs._Animation" target="_blank" rel="noopener">Wikipedia — Animator vs. Animation</a>——系列背景</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>调研时间：2026 年 12 月 4 日（北京时间）。方法：YouTube 未登录状态下按频道“最热门”排序实测 + 公开索引交叉核对。播放量为快照值，后续引用请注明日期。本页所有结论均可回溯到上方来源。</footer>
+      <div style="text-align:center;margin:18px 0 8px;font-size:14px;color:#666;">这篇分析已发在 X：<a href="https://x.com/ShubingSun17206/status/2128800599219290318" target="_blank" rel="noopener">x.com/ShubingSun17206/status/2128800599219290318</a></div>
+    </div>
+
+    <script>
+      /* ---------- Top 15 filtering ---------- */
+      (function () {
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#vlist .vrow'));
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+        var hideBtn = document.getElementById('hideAlan');
+        var hint = document.getElementById('filterHint');
+        var empty = document.getElementById('emptyNote');
+        var format = 'all';
+        function apply() {
+          var hideAlan = hideBtn.getAttribute('aria-pressed') === 'true';
+          var shown = 0;
+          rows.forEach(function (r) {
+            var okF = format === 'all' || r.getAttribute('data-format') === format;
+            var okA = !hideAlan || r.getAttribute('data-alan') !== '1';
+            var show = okF && okA;
+            r.style.display = show ? '' : 'none';
+            if (show) shown++;
+          });
+          empty.style.display = shown === 0 ? 'block' : 'none';
+          hint.textContent = '显示 ' + shown + ' / ' + rows.length + ' 条';
+        }
+        chips.forEach(function (c) {
+          c.addEventListener('click', function () {
+            chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            c.setAttribute('aria-pressed', 'true');
+            format = c.getAttribute('data-filter');
+            apply();
+          });
+        });
+        hideBtn.addEventListener('click', function () {
+          var on = hideBtn.getAttribute('aria-pressed') === 'true';
+          hideBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          apply();
+        });
+        apply();
+      })();
+
+      /* ---------- Charts (hand-authored SVG, data inlined once) ---------- */
+      var NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, text) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      var INK = 'var(--ink)', SOFT = 'var(--ink-soft)', RED = 'var(--red)';
+
+      /* Ceiling chart: log-scale lollipop, values in millions of views */
+      (function () {
+        var data = [
+          { label: '火柴人进游戏世界', ex: 'Alan Becker《Cave Spider Roller Coaster》', v: 546, disp: '5.46 亿' },
+          { label: '火柴人 vs 动画师', ex: 'Animator vs. Animation 4', v: 204, disp: '2.04 亿' },
+          { label: '无台词视觉笑话 Shorts', ex: 'Manicure Professional', v: 49.5, disp: '4950 万' },
+          { label: '旁白故事 / lore Shorts', ex: 'Stickman Lore', v: 44.1, disp: '4410 万' },
+          { label: '远古人类 / 历史解说', ex: 'Ink Explainer 榜首视频', v: 19, disp: '1900 万' },
+          { label: '自我提升短片', ex: 'DISCIPLINE', v: 6.8, disp: '680 万' },
+          { label: '第二人称生存连载', ex: 'Beanie Survives S1E1', v: 3.0, disp: '300 万' },
+          { label: '“What if”假设故事', ex: 'How I\'d Outsmart a Genie', v: 2.9, disp: '约 290 万+' }
+        ];
+        var W = 860, rowH = 47, top = 14, axisH = 30;
+        var H = top + data.length * rowH + axisH;
+        var labelW = 300, plotW = W - labelW - 92;
+        var minLog = 0, maxLog = 3; /* 1M .. 1000M, v in millions */
+        function X(v) { return labelW + (Math.log10(v) - minLog) / (maxLog - minLog) * plotW; }
+        var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'presentation' });
+        /* gridlines + axis ticks at 1M, 10M, 100M, 1000M */
+        [1, 10, 100, 1000].forEach(function (t) {
+          var x = X(t);
+          svg.appendChild(el('line', { x1: x, y1: top - 4, x2: x, y2: top + data.length * rowH + 4, stroke: SOFT, 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: .55 }));
+          var lbl = t === 1000 ? '10 亿' : t === 100 ? '1 亿' : t === 10 ? '1000 万' : '100 万';
+          svg.appendChild(el('text', { x: x, y: top + data.length * rowH + 22, 'text-anchor': 'middle', 'font-size': 12.5, fill: SOFT }, lbl));
+        });
+        data.forEach(function (d, i) {
+          var y = top + i * rowH + rowH / 2;
+          var t1 = el('text', { x: labelW - 12, y: y - 3, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: INK }, d.label);
+          var t2 = el('text', { x: labelW - 12, y: y + 15, 'text-anchor': 'end', 'font-size': 11.5, fill: SOFT }, d.ex);
+          svg.appendChild(t1); svg.appendChild(t2);
+          svg.appendChild(el('line', { x1: X(1), y1: y, x2: X(d.v), y2: y, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+          svg.appendChild(el('circle', { cx: X(d.v), cy: y, r: 7, fill: RED, stroke: INK, 'stroke-width': 2 }));
+          svg.appendChild(el('text', { x: X(d.v) + 13, y: y + 5, 'font-size': 14.5, 'font-weight': 900, fill: INK }, d.disp));
+        });
+        document.getElementById('ceilingChart').appendChild(svg);
+      })();
+
+      /* Beanie decay chart: linear bars from zero, values in 万 (10k views) */
+      (function () {
+        var data = [
+          { label: 'S1E1', v: 300 }, { label: 'S1E2', v: 110 }, { label: 'S1E3', v: 91.8 },
+          { label: 'S1E4', v: 66.6 }, { label: 'S1E5', v: 55.3 }
+        ];
+        var W = 860, H = 300, base = H - 44, plotH = base - 34, max = 300;
+        var bw = 92, gap = (W - 120 - data.length * bw) / (data.length - 1), x0 = 60;
+        var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'presentation' });
+        /* y gridlines at 0,100,200,300 */
+        [0, 100, 200, 300].forEach(function (t) {
+          var y = base - t / max * plotH;
+          svg.appendChild(el('line', { x1: 44, y1: y, x2: W - 16, y2: y, stroke: SOFT, 'stroke-width': 1, 'stroke-dasharray': t === 0 ? 'none' : '3 4', opacity: t === 0 ? .9 : .5 }));
+          svg.appendChild(el('text', { x: 38, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: SOFT }, String(t)));
+        });
+        svg.appendChild(el('text', { x: 44, y: 16, 'font-size': 12, fill: SOFT }, '播放量（万次）'));
+        data.forEach(function (d, i) {
+          var x = x0 + i * (bw + gap);
+          var h = d.v / max * plotH;
+          var y = base - h;
+          svg.appendChild(el('rect', { x: x, y: y, width: bw, height: h, rx: 5, fill: i === 0 ? RED : 'none', stroke: INK, 'stroke-width': 2.5 }));
+          svg.appendChild(el('text', { x: x + bw / 2, y: y - 9, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: INK }, d.v % 1 === 0 ? String(d.v) : d.v.toFixed(1)));
+          svg.appendChild(el('text', { x: x + bw / 2, y: base + 22, 'text-anchor': 'middle', 'font-size': 13.5, fill: INK }, d.label));
+        });
+        /* S2 annotation */
+        svg.appendChild(el('text', { x: W - 16, y: 40, 'text-anchor': 'end', 'font-size': 13.5, fill: RED, 'font-weight': 700 }, '第二季各集：仅 1.4 万 – 4.9 万 →'));
+        document.getElementById('decayChart').appendChild(svg);
+      })();
+    </script>
+  </body>
+</html>
